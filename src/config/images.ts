@@ -1,0 +1,3 @@
+export const icons = {
+  ic_back: require("../assets/icons/ic_back.png"),
+};
