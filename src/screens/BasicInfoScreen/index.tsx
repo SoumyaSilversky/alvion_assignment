@@ -4,7 +4,6 @@ import CustomTextInput from "../../components/CustomTextInput";
 import { strings, validationStrings } from "../../config/strings";
 import CustomButton from "../../components/CustomButton";
 import CommonHeader from "../../components/CommonHeader";
-// import { icons } from "../../config/images";
 import { normalize } from "../../utils/normalize";
 import validations from "../../utils/validations";
 import {
@@ -19,14 +18,14 @@ const BasicInfoScreen = ({
   navigation,
   route,
 }: RootStackProps<"BasicInfoScreen">) => {
-  const { isFromEdit } = route.params || {};
+  const { isFromEdit, item } = route.params || {};
   const fullNameRef = useRef<TextInput>(null);
   const emailRef = useRef<TextInput>(null);
   const ageRef = useRef<TextInput>(null);
   const [formValues, setFormValues] = useState({
-    fullName: "",
-    email: "",
-    age: "",
+    fullName: item?.fullName ?? "",
+    email: item?.email ?? "",
+    age: item?.age ?? "",
   });
 
   const [errorForm, setErrorForm] = useState({
@@ -47,41 +46,65 @@ const BasicInfoScreen = ({
     setErrorForm((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleNextPress = async () => {
-    const fullName = formValues.fullName.trim();
-    const emailText = formValues.email.trim();
-    handleErrorChange("submitted", true);
+  const validate = () => {
+    let isValid = true;
 
-    let valid = true;
-    if (fullName === "") {
+    const name = formValues.fullName.trim();
+    const email = formValues.email.trim();
+    const age = formValues?.age?.toString().trim();
+
+    if (!name) {
       handleErrorChange("fullNameErrorMessage", validationStrings.nameRequired);
-      valid = false;
-    } else if (fullName.length < 3) {
-      handleErrorChange("fullNameErrorMessage", validationStrings.nameTooShort);
-      valid = false;
-    } else if (emailText === "") {
+      isValid = false;
+    } else if (name.length < 3 || name.length > 50) {
+      handleErrorChange("fullNameErrorMessage", "Name must be 3–50 characters");
+      isValid = false;
+    } else if (!/^[a-zA-Z ]+$/.test(name)) {
+      handleErrorChange(
+        "fullNameErrorMessage",
+        "Name can contain only letters"
+      );
+      isValid = false;
+    }
+
+    if (!email) {
       handleErrorChange("emailErrorMessage", validationStrings.emailRequired);
-      valid = false;
-    } else if (!validations.isValidEmail(emailText)) {
+      isValid = false;
+    } else if (email.length > 254) {
+      handleErrorChange("emailErrorMessage", "Email is too long");
+      isValid = false;
+    } else if (!validations.isValidEmail(email)) {
       handleErrorChange(
         "emailErrorMessage",
         validationStrings.emailInvalidFormat
       );
-      valid = false;
-    } else if (formValues.age === "") {
-      handleErrorChange("ageErrorMessage", validationStrings.ageRequired);
-      valid = false;
+      isValid = false;
     }
 
-    if (!valid) return false;
+    if (!age) {
+      handleErrorChange("ageErrorMessage", validationStrings.ageRequired);
+      isValid = false;
+    } else if (!Number.isInteger(Number(age))) {
+      handleErrorChange("ageErrorMessage", validationStrings.ageMustBeNumber);
+      isValid = false;
+    } else if (Number(age) < 1 || Number(age) > 120) {
+      handleErrorChange("ageErrorMessage", "Age must be between 1 and 120");
+      isValid = false;
+    }
+
+    return isValid;
+  };
+
+  const handleNextPress = async () => {
+    handleErrorChange("submitted", true);
+    if (!validate()) return false;
     appLoaderRef.current?.start();
     setTimeout(() => {
-      navigation.navigate(StackNavigationScreen.AddressInfoScreen,{
-        item: formValues,
+      navigation.navigate(StackNavigationScreen.AddressInfoScreen, {
+        item: { ...item, ...formValues },
       });
-
       appLoaderRef.current?.stop();
-    }, 2000);
+    }, 500);
   };
 
   return (
@@ -93,6 +116,7 @@ const BasicInfoScreen = ({
       />
       <View style={styles.innerContainer}>
         <CustomTextInput
+          value={formValues.fullName}
           label={strings.fullName}
           placeholder={strings.namePlaceholder}
           ref={fullNameRef}
@@ -109,6 +133,7 @@ const BasicInfoScreen = ({
           }}
         />
         <CustomTextInput
+          value={formValues.email}
           label={strings.email}
           placeholder={strings.namePlaceholder}
           onSubmitEditing={() => ageRef?.current?.focus()}
@@ -126,6 +151,7 @@ const BasicInfoScreen = ({
         />
 
         <CustomTextInput
+          value={formValues.age.toString()}
           label={strings.age}
           placeholder={strings.namePlaceholder}
           ref={ageRef}

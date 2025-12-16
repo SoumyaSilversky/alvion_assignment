@@ -1,23 +1,11 @@
-import {
-  Platform,
-  StyleSheet,
-  TextInput,
-  View,
-  TextInputProps,
-} from "react-native";
+import { Platform, StyleSheet, TextInput, View } from "react-native";
 import React, { memo } from "react";
 import { CustomText400 } from "../Typography";
 import { colors } from "../../config/colors";
 import { normalize } from "../../utils/normalize";
 import { fonts } from "../../config/fonts";
+import { CustomTextInputProps } from "../../types";
 
-interface CustomTextInputProps extends TextInputProps {
-  label: string;
-  value?: string;
-  ref?: any;
-  setParam: (val: string) => void;
-  errorMessage?: string;
-}
 const TextInputField: React.FC<CustomTextInputProps> = ({
   label,
   placeholder,
@@ -25,12 +13,14 @@ const TextInputField: React.FC<CustomTextInputProps> = ({
   ref,
   setParam,
   errorMessage,
+  value,
 }) => {
   return (
     <View style={styles.root}>
       <CustomText400 style={styles.label}>{label}</CustomText400>
       <View style={styles.container}>
         <TextInput
+          value={value}
           autoCapitalize={label.includes("Name") ? "words" : "none"}
           onSubmitEditing={onSubmitEditing}
           ref={ref}

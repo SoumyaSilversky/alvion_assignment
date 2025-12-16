@@ -20,8 +20,8 @@ export const styles = StyleSheet.create({
     alignSelf: "center",
   },
   iconStyle: {
-    height: normalize(26),
-    width: normalize(26),
+    height: normalize(20),
+    width: normalize(20),
     alignItems: "center",
     justifyContent: "center",
     resizeMode: "contain",

@@ -1,30 +1,16 @@
-import { memo } from 'react';
-import {
-  ColorValue,
-  Image,
-  ImageSourcePropType,
-  ImageStyle,
-  Pressable,
-  StyleProp,
-  ViewProps,
-} from 'react-native';
+import { memo } from "react";
+import { Pressable, Image } from "react-native";
+import { styles } from "./styles";
+import { colors } from "../../config/colors";
+import { IconProps } from "../../types";
 
-import { styles } from './styles';
-
-type IconProps = {
-  icon: ImageSourcePropType;
-  iconStyle?: StyleProp<ImageStyle> | undefined;
-  style?: ViewProps['style'];
-  tint?: ColorValue;
-  onPress?: () => void;
-};
 const IconButton = ({ icon, style, iconStyle, tint, onPress }: IconProps) => {
   return (
     <Pressable style={[styles.iconView, style]} onPress={onPress}>
       <Image
         source={icon}
         style={[styles.icon, iconStyle]}
-        tintColor={tint && tint}
+        tintColor={colors.black}
       />
     </Pressable>
   );

@@ -4,19 +4,11 @@ import { colors } from "../../config/colors";
 import CustomButton from "../CustomButton";
 import { normalize } from "../../utils/normalize";
 import { CustomText400, CustomText500 } from "../Typography";
+import { PopUpConfig } from "../../types";
 
 export type AppPopUpRef = {
   show: (cfg: PopUpConfig) => void;
   hide: () => void;
-};
-
-type PopUpConfig = {
-  title: string;
-  message: string;
-  submitText?: string;
-  cancelText?: string;
-  onSubmit?: () => void;
-  onCancel?: () => void;
 };
 
 const AppPopUp = forwardRef((_, ref) => {
@@ -56,7 +48,7 @@ const AppPopUp = forwardRef((_, ref) => {
           <CustomText500 style={styles.titleStyle}>
             {config.title}
           </CustomText500>
-          <CustomText400>{config.message}</CustomText400>
+          <CustomText400 style={styles.message}>{config.message}</CustomText400>
           <View style={styles.buttonContainer}>
             <CustomButton
               title={config.cancelText ?? "Cancel"}
@@ -66,7 +58,7 @@ const AppPopUp = forwardRef((_, ref) => {
             <CustomButton
               title={config.submitText ?? "Ok"}
               onPress={handleOnSubmit}
-              style={styles.buttonStyle}
+              style={[styles.buttonStyle, styles.cancelButton]}
             />
           </View>
         </View>
@@ -93,7 +85,6 @@ const styles = StyleSheet.create({
     textAlign: "center",
   },
   buttonContainer: {
-    // flex:1,
     flexDirection: "row",
     width: "100%",
     gap: normalize(12),
@@ -101,6 +92,13 @@ const styles = StyleSheet.create({
   },
   buttonStyle: {
     width: "48%",
-    backgroundColor: colors.lightGray,
+  },
+  cancelButton: {
+    backgroundColor: colors.red,
+  },
+  message: {
+    fontSize: normalize(14, "height"),
+    textAlign: "center",
+    // color: colors.gray,
   },
 });

@@ -1,4 +1,5 @@
 import { NativeStackScreenProps } from "@react-navigation/native-stack";
+import { ProfileProps } from "../types";
 
 export const StackNavigationScreen = Object.freeze({
   AddressInfoScreen: "AddressInfoScreen",
@@ -8,14 +9,15 @@ export const StackNavigationScreen = Object.freeze({
 });
 export type RootStackParamList = {
   AddressInfoScreen: {
-    item?: any;
+    item?: ProfileProps;
   };
   BasicInfoScreen: {
     isFromEdit?: boolean;
+    item?: ProfileProps;
   };
   HomeScreen: undefined;
   SummaryScreen: {
-    item?: any;
+    item?: ProfileProps;
   };
 };
 export type RootStackProps<T extends keyof RootStackParamList> =

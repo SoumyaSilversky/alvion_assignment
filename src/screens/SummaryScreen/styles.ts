@@ -6,6 +6,7 @@ export const styles = StyleSheet.create({
     flex: 1,
     paddingHorizontal: normalize(12),
     justifyContent: "center",
+    backgroundColor: colors.white,
   },
   titleText: {
     fontSize: normalize(18, "height"),
@@ -16,6 +17,7 @@ export const styles = StyleSheet.create({
     flexDirection: "row",
     width: "100%",
     marginTop: "auto",
+    paddingTop: normalize(20),
   },
   buttonStyle: {
     width: "48%",

@@ -6,7 +6,7 @@ import {
   StackNavigationScreen,
 } from "../../routes/ScreenParams";
 import ProfileListItem from "../../components/ProfileListItem";
-import { appPopUpRef } from "../../../App";
+import { appLoaderRef, appPopUpRef } from "../../../App";
 import CommonHeader from "../../components/CommonHeader";
 import { icons } from "../../config/images";
 import { useDispatch, useSelector } from "react-redux";
@@ -23,15 +23,19 @@ const HomeScreen = ({ navigation }: RootStackProps<"HomeScreen">) => {
         onPressEdit={() =>
           navigation.navigate(StackNavigationScreen.BasicInfoScreen, {
             isFromEdit: true,
+            item: item,
           })
         }
         onPressDelete={() =>
           appPopUpRef.current?.show({
             title: "Delete?",
-            message: "Are you sure you want to delete this employee?",
+            message: "Are you sure you want to delete this profile?",
             onSubmit: () => {
-              console.log("Employee deleted:", item?.id);
-              dispatch(deleteEmployee(item?.id));
+              appLoaderRef.current?.start();
+              setTimeout(() => {
+                dispatch(deleteEmployee(item?.id));
+                appLoaderRef.current?.stop();
+              }, 2000);
             },
             submitText: "Delete",
             cancelText: "Cancel",
@@ -44,7 +48,7 @@ const HomeScreen = ({ navigation }: RootStackProps<"HomeScreen">) => {
   return (
     <View style={styles.root}>
       <CommonHeader
-        title={"Employee List"}
+        title={"Home Screen"}
         rightIcon={icons.ic_add}
         onPressRightIcon={() =>
           navigation.navigate(StackNavigationScreen.BasicInfoScreen, {
@@ -58,8 +62,10 @@ const HomeScreen = ({ navigation }: RootStackProps<"HomeScreen">) => {
         contentContainerStyle={styles.flatListContainer}
         renderItem={renderItem}
         ListEmptyComponent={
-          <View>
-            <CustomText500>No Items are there </CustomText500>
+          <View style={styles.emptyListContainer}>
+            <CustomText500>
+              {` No Items are there “+ Add Profile” starts new entry.`}
+            </CustomText500>
           </View>
         }
       />

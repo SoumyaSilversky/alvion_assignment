@@ -1,15 +1,11 @@
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, View } from "react-native";
 import React, { memo } from "react";
 import { CustomText400, CustomText500, CustomText600 } from "../Typography";
 import CustomButton from "../CustomButton";
 import { normalize } from "../../utils/normalize";
 import { colors } from "../../config/colors";
+import { ProfileListProps } from "../../types";
 
-type ProfileListProps = {
-  item: any;
-  onPressEdit: () => void;
-  onPressDelete: () => void;
-};
 const ProfileListItem: React.FC<ProfileListProps> = ({
   item,
   onPressDelete,
@@ -17,13 +13,25 @@ const ProfileListItem: React.FC<ProfileListProps> = ({
 }) => {
   return (
     <View style={styles.root}>
-      <CustomText600>{item?.fullName}</CustomText600>
-      <CustomText500>{item?.email}</CustomText500>
-      <CustomText400>{item?.age}</CustomText400>
+      <CustomText600 style={styles.boldText}>
+        {"Name : "}
+        {item?.fullName}
+      </CustomText600>
+      <CustomText500 style={styles.boldText}>
+        {"e-mail : "}
+        {item?.email}
+      </CustomText500>
+      <CustomText400 style={styles.boldText}>
+        {"Age : "}
+        {item?.age}
+      </CustomText400>
       <View style={styles.rowContainer}>
-        <CustomText400>{item?.city}</CustomText400>
-        <CustomText400>{item?.state}</CustomText400>
-        <CustomText400>{item?.country}</CustomText400>
+        <CustomText400 style={styles.commonText}>
+          {"Address : "}
+          {item?.city},
+        </CustomText400>
+        <CustomText400 style={styles.commonText}>{item?.state},</CustomText400>
+        <CustomText400 style={styles.commonText}>{item?.country}</CustomText400>
       </View>
       <View style={styles.buttonContainer}>
         <CustomButton
@@ -50,6 +58,8 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderRadius: normalize(8),
     padding: normalize(12),
+    gap: normalize(4),
+    borderColor: colors.border,
   },
   buttonContainer: {
     flexDirection: "row",
@@ -61,7 +71,7 @@ const styles = StyleSheet.create({
     width: "48%",
   },
   deleteButton: {
-    backgroundColor: "#FF4D4D",
+    backgroundColor: colors.red,
   },
   buttonTextStyle: {
     color: colors.white,
@@ -70,5 +80,16 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     gap: normalize(12),
     marginVertical: normalize(6),
+    flexShrink: 1,
+  },
+  boldText: {
+    fontSize: normalize(17, "height"),
+    flexShrink: 1,
+    color: colors.black,
+  },
+  commonText: {
+    fontSize: normalize(15, "height"),
+    flexShrink: 1,
+    color: colors.black,
   },
 });

@@ -1,4 +1,4 @@
-import { View } from "react-native";
+import { ScrollView, View } from "react-native";
 import React from "react";
 import CustomButton from "../../components/CustomButton";
 import { CustomText700 } from "../../components/Typography";
@@ -12,6 +12,8 @@ import { normalize } from "../../utils/normalize";
 import CommonHeader from "../../components/CommonHeader";
 import { useDispatch } from "react-redux";
 import { setUserData } from "../../store/UserSlice";
+import SummaryCard from "../../components/SummaryCard";
+import { strings } from "../../config/strings";
 
 const SummaryScreen = ({
   navigation,
@@ -33,9 +35,14 @@ const SummaryScreen = ({
   return (
     <View style={styles.root}>
       <CommonHeader title={"Summary"} />
-      <CustomText700 style={styles.titleText}>
-        Review Screen Summary
-      </CustomText700>
+      <ScrollView showsVerticalScrollIndicator={false}>
+        <SummaryCard label={strings.fullName} value={item?.fullName} />
+        <SummaryCard label={strings.email} value={item?.email} />
+        <SummaryCard label={strings.age} value={item?.age} />
+        <SummaryCard label={strings.city} value={item?.city} />
+        <SummaryCard label={strings.state} value={item?.state} />
+        <SummaryCard label={strings.country} value={item?.country} />
+      </ScrollView>
       <View
         style={[
           styles.buttonContainer,

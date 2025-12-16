@@ -20,12 +20,12 @@ const AddressInfoScreen = ({
   const cityRef = useRef<TextInput>(null);
   const stateRef = useRef<TextInput>(null);
   const countryRef = useRef<TextInput>(null);
-  const [formValues, setFormValues] = useState({
-    city: "",
-    state: "",
-    country: "",
-  });
   const { item } = route.params || {};
+  const [formValues, setFormValues] = useState({
+    city: item?.city ?? "",
+    state: item?.state ?? "",
+    country: item?.country ?? "",
+  });
 
   const [errorForm, setErrorForm] = useState({
     submitted: false,
@@ -46,21 +46,45 @@ const AddressInfoScreen = ({
   };
 
   const handleNextPress = async () => {
+    let valid = true;
+
     const city = formValues.city.trim();
     const stateText = formValues.state.trim();
+    const country = formValues.country.trim();
     handleErrorChange("submitted", true);
 
-    let valid = true;
     if (city === "") {
       handleErrorChange("cityErrorMessage", validationStrings.cityRequired);
       valid = false;
-    } else if (stateText === "") {
+    } else if (city.length < 2 || city.length > 50) {
+      handleErrorChange(
+        "cityErrorMessage",
+        "City must be between 2 and 50 characters"
+      );
+      valid = false;
+    }
+
+    if (stateText === "") {
       handleErrorChange("stateErrorMessage", validationStrings.stateRequired);
       valid = false;
-    } else if (formValues.country === "") {
+    } else if (stateText.length < 2 || stateText.length > 50) {
+      handleErrorChange(
+        "stateErrorMessage",
+        "State must be between 2 and 50 characters"
+      );
+      valid = false;
+    }
+
+    if (country === "") {
       handleErrorChange(
         "countryErrorMessage",
         validationStrings.countryRequired
+      );
+      valid = false;
+    } else if (country.length < 2 || country.length > 56) {
+      handleErrorChange(
+        "countryErrorMessage",
+        "Country must be between 2 and 56 characters"
       );
       valid = false;
     }
@@ -72,7 +96,7 @@ const AddressInfoScreen = ({
         item: { ...item, ...formValues },
       });
       appLoaderRef.current?.stop();
-    }, 2000);
+    }, 500);
   };
 
   return (
@@ -84,6 +108,7 @@ const AddressInfoScreen = ({
       />
       <View style={styles.innerContainer}>
         <CustomTextInput
+          value={formValues.city}
           label={strings.city}
           placeholder={strings.namePlaceholder}
           ref={cityRef}
@@ -100,6 +125,7 @@ const AddressInfoScreen = ({
           }}
         />
         <CustomTextInput
+          value={formValues.state}
           label={strings.state}
           placeholder={strings.namePlaceholder}
           onSubmitEditing={() => countryRef?.current?.focus()}
@@ -117,6 +143,7 @@ const AddressInfoScreen = ({
         />
 
         <CustomTextInput
+          value={formValues.country}
           label={strings.country}
           placeholder={strings.namePlaceholder}
           ref={countryRef}

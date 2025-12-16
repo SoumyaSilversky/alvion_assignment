@@ -1,29 +1,11 @@
-import {
-  ImageSourcePropType,
-  ImageStyle,
-  StyleProp,
-  TextStyle,
-  View,
-  ViewStyle,
-} from "react-native";
+import { View } from "react-native";
 import React from "react";
 import { styles } from "./styles";
 import { CustomText500 } from "../Typography";
 import { normalize } from "../../utils/normalize";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import IconButton from "../IconButton";
-
-type CommonHeaderProps = {
-  title: string;
-  containerStyle?: StyleProp<ViewStyle>;
-  onPress?: () => void;
-  onPressRightIcon?: () => void;
-  icon?: ImageSourcePropType;
-  rightIcon?: ImageSourcePropType;
-  iconStyle?: StyleProp<ImageStyle>;
-  titleTextStyle?: TextStyle;
-  titleViewStyle?: ViewStyle;
-};
+import { CommonHeaderProps } from "../../types";
 
 const CommonHeader: React.FC<CommonHeaderProps> = ({
   title,

@@ -17,6 +17,7 @@ export const validationStrings = {
   nameTooShort: "Name must be at least 3 characters",
   emailRequired: "Email is required",
   ageRequired: "Age is required",
+  ageMustBeNumber: "Age must be a number",
   emailInvalidFormat:
     "Email format is invalid. Please enter a valid email address. ",
 
