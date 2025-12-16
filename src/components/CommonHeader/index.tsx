@@ -17,7 +17,9 @@ type CommonHeaderProps = {
   title: string;
   containerStyle?: StyleProp<ViewStyle>;
   onPress?: () => void;
+  onPressRightIcon?: () => void;
   icon?: ImageSourcePropType;
+  rightIcon?: ImageSourcePropType;
   iconStyle?: StyleProp<ImageStyle>;
   titleTextStyle?: TextStyle;
   titleViewStyle?: ViewStyle;
@@ -27,7 +29,9 @@ const CommonHeader: React.FC<CommonHeaderProps> = ({
   title,
   containerStyle,
   onPress,
+  onPressRightIcon,
   icon,
+  rightIcon,
   titleViewStyle,
   titleTextStyle,
 }) => {
@@ -59,6 +63,13 @@ const CommonHeader: React.FC<CommonHeaderProps> = ({
               </CustomText500>
             )}
           </View>
+          {rightIcon ? (
+            <IconButton
+              icon={rightIcon}
+              onPress={onPressRightIcon}
+              iconStyle={styles.iconStyle}
+            />
+          ) : null}
         </View>
       </View>
     </View>

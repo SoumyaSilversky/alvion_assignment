@@ -8,13 +8,15 @@ export const strings = {
   submit: "Submit",
   edit: "Edit",
   namePlaceholder: "Enter your full name",
+  state: "State",
+  city: "City",
+  country: "Country",
 };
 export const validationStrings = {
   nameRequired: "Full Name is required ",
   nameTooShort: "Name must be at least 3 characters",
   emailRequired: "Email is required",
   ageRequired: "Age is required",
-  noteRequired: "Note is required",
   emailInvalidFormat:
     "Email format is invalid. Please enter a valid email address. ",
 
@@ -23,5 +25,8 @@ export const validationStrings = {
   confirmPasswordRequired: "Please confirm your password",
   passwordMismatch: "Passwords do not match",
   empty: "",
-  emailRegex: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+  stateRequired: "State is required",
+  stateInvalidFormat: "State format is invalid. Please enter a valid state. ",
+  countryRequired: "Country is required",
+  cityRequired: "City is required",
 };

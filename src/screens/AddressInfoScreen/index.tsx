@@ -6,32 +6,35 @@ import CustomButton from "../../components/CustomButton";
 import CommonHeader from "../../components/CommonHeader";
 import { icons } from "../../config/images";
 import { normalize } from "../../utils/normalize";
-import validations from "../../utils/validations";
 import {
   RootStackProps,
   StackNavigationScreen,
 } from "../../routes/ScreenParams";
+import { colors } from "../../config/colors";
+import { appLoaderRef } from "../../../App";
 
 const AddressInfoScreen = ({
   navigation,
+  route,
 }: RootStackProps<"AddressInfoScreen">) => {
-  const fullNameRef = useRef<TextInput>(null);
-  const emailRef = useRef<TextInput>(null);
-  const ageRef = useRef<TextInput>(null);
+  const cityRef = useRef<TextInput>(null);
+  const stateRef = useRef<TextInput>(null);
+  const countryRef = useRef<TextInput>(null);
   const [formValues, setFormValues] = useState({
-    fullName: "",
-    email: "",
-    age: "",
+    city: "",
+    state: "",
+    country: "",
   });
+  const { item } = route.params || {};
 
   const [errorForm, setErrorForm] = useState({
     submitted: false,
-    fullNameErrorMessage: "",
-    emailErrorMessage: "",
-    ageErrorMessage: "",
+    cityErrorMessage: "",
+    stateErrorMessage: "",
+    countryErrorMessage: "",
   });
 
-  const handleChange = (name: keyof typeof formValues, value: string) => {
+  const handleFormChange = (name: keyof typeof formValues, value: string) => {
     setFormValues((prev) => ({ ...prev, [name]: value }));
   };
 
@@ -43,33 +46,33 @@ const AddressInfoScreen = ({
   };
 
   const handleNextPress = async () => {
-    const fullName = formValues.fullName.trim();
-    const emailText = formValues.email.trim();
+    const city = formValues.city.trim();
+    const stateText = formValues.state.trim();
     handleErrorChange("submitted", true);
 
     let valid = true;
-    if (fullName === "") {
-      handleErrorChange("fullNameErrorMessage", validationStrings.nameRequired);
+    if (city === "") {
+      handleErrorChange("cityErrorMessage", validationStrings.cityRequired);
       valid = false;
-    } else if (fullName.length < 3) {
-      handleErrorChange("fullNameErrorMessage", validationStrings.nameTooShort);
+    } else if (stateText === "") {
+      handleErrorChange("stateErrorMessage", validationStrings.stateRequired);
       valid = false;
-    } else if (emailText === "") {
-      handleErrorChange("emailErrorMessage", validationStrings.emailRequired);
-      valid = false;
-    } else if (!validations.isValidEmail(emailText)) {
+    } else if (formValues.country === "") {
       handleErrorChange(
-        "emailErrorMessage",
-        validationStrings.emailInvalidFormat
+        "countryErrorMessage",
+        validationStrings.countryRequired
       );
-      valid = false;
-    } else if (formValues.age === "") {
-      handleErrorChange("ageErrorMessage", validationStrings.noteRequired);
       valid = false;
     }
 
     if (!valid) return false;
-    navigation.navigate(StackNavigationScreen.SummaryScreen);
+    appLoaderRef.current?.start();
+    setTimeout(() => {
+      navigation.navigate(StackNavigationScreen.SummaryScreen, {
+        item: { ...item, ...formValues },
+      });
+      appLoaderRef.current?.stop();
+    }, 2000);
   };
 
   return (
@@ -81,49 +84,51 @@ const AddressInfoScreen = ({
       />
       <View style={styles.innerContainer}>
         <CustomTextInput
-          label={strings.fullName}
+          label={strings.city}
           placeholder={strings.namePlaceholder}
-          ref={fullNameRef}
-          onSubmitEditing={() => emailRef?.current?.focus()}
-          errorMessage={errorForm.fullNameErrorMessage}
+          ref={cityRef}
+          onSubmitEditing={() => stateRef?.current?.focus()}
+          errorMessage={errorForm.cityErrorMessage}
           setParam={(val: string) => {
-            handleChange("fullName", val);
+            handleFormChange("city", val);
             if (errorForm.submitted) {
               handleErrorChange(
-                "fullNameErrorMessage",
+                "cityErrorMessage",
                 val ? validationStrings.empty : validationStrings.nameRequired
               );
             }
           }}
         />
         <CustomTextInput
-          label={strings.email}
+          label={strings.state}
           placeholder={strings.namePlaceholder}
-          onSubmitEditing={() => ageRef?.current?.focus()}
-          ref={emailRef}
-          errorMessage={errorForm.emailErrorMessage}
+          onSubmitEditing={() => countryRef?.current?.focus()}
+          ref={stateRef}
+          errorMessage={errorForm.stateErrorMessage}
           setParam={(val: string) => {
-            handleChange("email", val);
+            handleFormChange("state", val);
             if (errorForm.submitted) {
               handleErrorChange(
-                "emailErrorMessage",
-                val ? validationStrings.empty : validationStrings.emailRequired
+                "stateErrorMessage",
+                val ? validationStrings.empty : validationStrings.stateRequired
               );
             }
           }}
         />
 
         <CustomTextInput
-          label={strings.age}
+          label={strings.country}
           placeholder={strings.namePlaceholder}
-          ref={ageRef}
-          errorMessage={errorForm.ageErrorMessage}
+          ref={countryRef}
+          errorMessage={errorForm.countryErrorMessage}
           setParam={(val: string) => {
-            handleChange("age", val);
+            handleFormChange("country", val);
             if (errorForm.submitted) {
               handleErrorChange(
-                "ageErrorMessage",
-                val ? validationStrings.empty : validationStrings.ageRequired
+                "countryErrorMessage",
+                val
+                  ? validationStrings.empty
+                  : validationStrings.countryRequired
               );
             }
           }}
@@ -139,10 +144,11 @@ export default AddressInfoScreen;
 const styles = StyleSheet.create({
   root: {
     flex: 1,
+    backgroundColor: colors.white,
   },
   innerContainer: {
     flex: 1,
     paddingHorizontal: normalize(16),
-    paddingTop: 24,
+    paddingTop: normalize(24),
   },
 });

@@ -38,7 +38,7 @@ const TextInputField: React.FC<CustomTextInputProps> = ({
           placeholder={placeholder}
           numberOfLines={1}
           keyboardType={label.includes("Email") ? "email-address" : "default"}
-          placeholderTextColor={colors.border}
+          placeholderTextColor={colors.gray}
           onChangeText={setParam}
           returnKeyType={"next"}
         />

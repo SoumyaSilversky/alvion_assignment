@@ -7,10 +7,16 @@ export const StackNavigationScreen = Object.freeze({
   SummaryScreen: "SummaryScreen",
 });
 export type RootStackParamList = {
-  AddressInfoScreen: undefined;
-  BasicInfoScreen: undefined;
+  AddressInfoScreen: {
+    item?: any;
+  };
+  BasicInfoScreen: {
+    isFromEdit?: boolean;
+  };
   HomeScreen: undefined;
-  SummaryScreen: undefined;
+  SummaryScreen: {
+    item?: any;
+  };
 };
 export type RootStackProps<T extends keyof RootStackParamList> =
   NativeStackScreenProps<RootStackParamList, T>;

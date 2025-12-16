@@ -25,7 +25,7 @@ export const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     resizeMode: "contain",
-    // marginRight: -normalize(40),
+    tintColor: colors.black,
     zIndex: 99,
   },
   rootView: {

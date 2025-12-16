@@ -10,7 +10,6 @@
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		2589B61876204D7FB3EE51FF /* InterTight-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = AAA4AE08BE5D463FB7A4E419 /* InterTight-Light.ttf */; };
 		2D099012545142F695B6F872 /* InterTight-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = BD47DE4A9D804279812A60CD /* InterTight-Medium.ttf */; };
-		37851C836ABFCBE398832595 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */; };
 		4A78312DDEF54DD0A31F57D8 /* InterTight-ExtraLight.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 3253E73D2484423EBD7F7ABE /* InterTight-ExtraLight.ttf */; };
 		6898285A627CB17727FDD314 /* libPods-PickupEarly.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 77645AF6E98BE98A67E5CA30 /* libPods-PickupEarly.a */; };
 		6DA4364EBAFD4342813ADABB /* InterTight-Black.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 020D8310F3024A9A9828D3BD /* InterTight-Black.ttf */; };
@@ -198,7 +197,6 @@
 			files = (
 				81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
-				37851C836ABFCBE398832595 /* PrivacyInfo.xcprivacy in Resources */,
 				6DA4364EBAFD4342813ADABB /* InterTight-Black.ttf in Resources */,
 				F0CC9F3EFA2A4A949A56DF70 /* InterTight-Bold.ttf in Resources */,
 				D649E2D669F14D86A696FEBB /* InterTight-ExtraBold.ttf in Resources */,
@@ -239,9 +237,13 @@
 			inputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-PickupEarly/Pods-PickupEarly-frameworks-${CONFIGURATION}-input-files.xcfilelist",
 			);
+			inputPaths = (
+			);
 			name = "[CP] Embed Pods Frameworks";
 			outputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-PickupEarly/Pods-PickupEarly-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -278,9 +280,13 @@
 			inputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-PickupEarly/Pods-PickupEarly-resources-${CONFIGURATION}-input-files.xcfilelist",
 			);
+			inputPaths = (
+			);
 			name = "[CP] Copy Pods Resources";
 			outputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-PickupEarly/Pods-PickupEarly-resources-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;

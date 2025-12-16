@@ -10,9 +10,26 @@ import { styles } from "./styles";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { normalize } from "../../utils/normalize";
 import CommonHeader from "../../components/CommonHeader";
+import { useDispatch } from "react-redux";
+import { setUserData } from "../../store/UserSlice";
 
-const SummaryScreen = ({ navigation }: RootStackProps<"SummaryScreen">) => {
+const SummaryScreen = ({
+  navigation,
+  route,
+}: RootStackProps<"SummaryScreen">) => {
+  const dispatch = useDispatch();
   const { bottom } = useSafeAreaInsets();
+  const { item } = route.params || {};
+  const handleSubmitPress = () => {
+    // Handle form submission logic here
+    console.log("Submitted Data:", item);
+    const data = { ...item, id: Date.now().toString() };
+    dispatch(setUserData(data));
+    navigation.reset({
+      index: 0,
+      routes: [{ name: StackNavigationScreen.HomeScreen }],
+    });
+  };
   return (
     <View style={styles.root}>
       <CommonHeader title={"Summary"} />
@@ -33,7 +50,7 @@ const SummaryScreen = ({ navigation }: RootStackProps<"SummaryScreen">) => {
         <CustomButton
           style={styles.buttonStyle}
           title="Submit"
-          onPress={() => navigation.navigate(StackNavigationScreen.HomeScreen)}
+          onPress={handleSubmitPress}
         />
       </View>
     </View>

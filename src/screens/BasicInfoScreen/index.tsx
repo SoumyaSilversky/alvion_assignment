@@ -11,8 +11,15 @@ import {
   RootStackProps,
   StackNavigationScreen,
 } from "../../routes/ScreenParams";
+import { colors } from "../../config/colors";
+import { icons } from "../../config/images";
+import { appLoaderRef } from "../../../App";
 
-const BasicInfoScreen = ({ navigation }: RootStackProps<"BasicInfoScreen">) => {
+const BasicInfoScreen = ({
+  navigation,
+  route,
+}: RootStackProps<"BasicInfoScreen">) => {
+  const { isFromEdit } = route.params || {};
   const fullNameRef = useRef<TextInput>(null);
   const emailRef = useRef<TextInput>(null);
   const ageRef = useRef<TextInput>(null);
@@ -29,7 +36,7 @@ const BasicInfoScreen = ({ navigation }: RootStackProps<"BasicInfoScreen">) => {
     ageErrorMessage: "",
   });
 
-  const handleChange = (name: keyof typeof formValues, value: string) => {
+  const handleFormChange = (name: keyof typeof formValues, value: string) => {
     setFormValues((prev) => ({ ...prev, [name]: value }));
   };
 
@@ -62,17 +69,28 @@ const BasicInfoScreen = ({ navigation }: RootStackProps<"BasicInfoScreen">) => {
       );
       valid = false;
     } else if (formValues.age === "") {
-      handleErrorChange("ageErrorMessage", validationStrings.noteRequired);
+      handleErrorChange("ageErrorMessage", validationStrings.ageRequired);
       valid = false;
     }
 
     if (!valid) return false;
-    navigation.navigate(StackNavigationScreen.AddressInfoScreen);
+    appLoaderRef.current?.start();
+    setTimeout(() => {
+      navigation.navigate(StackNavigationScreen.AddressInfoScreen,{
+        item: formValues,
+      });
+
+      appLoaderRef.current?.stop();
+    }, 2000);
   };
 
   return (
     <View style={styles.root}>
-      <CommonHeader title={"Basic Informations"} />
+      <CommonHeader
+        title={"Basic Informations"}
+        icon={isFromEdit && icons.ic_back}
+        onPress={() => navigation.goBack()}
+      />
       <View style={styles.innerContainer}>
         <CustomTextInput
           label={strings.fullName}
@@ -81,7 +99,7 @@ const BasicInfoScreen = ({ navigation }: RootStackProps<"BasicInfoScreen">) => {
           onSubmitEditing={() => emailRef?.current?.focus()}
           errorMessage={errorForm.fullNameErrorMessage}
           setParam={(val: string) => {
-            handleChange("fullName", val);
+            handleFormChange("fullName", val);
             if (errorForm.submitted) {
               handleErrorChange(
                 "fullNameErrorMessage",
@@ -97,7 +115,7 @@ const BasicInfoScreen = ({ navigation }: RootStackProps<"BasicInfoScreen">) => {
           ref={emailRef}
           errorMessage={errorForm.emailErrorMessage}
           setParam={(val: string) => {
-            handleChange("email", val);
+            handleFormChange("email", val);
             if (errorForm.submitted) {
               handleErrorChange(
                 "emailErrorMessage",
@@ -113,7 +131,7 @@ const BasicInfoScreen = ({ navigation }: RootStackProps<"BasicInfoScreen">) => {
           ref={ageRef}
           errorMessage={errorForm.ageErrorMessage}
           setParam={(val: string) => {
-            handleChange("age", val);
+            handleFormChange("age", val);
             if (errorForm.submitted) {
               handleErrorChange(
                 "ageErrorMessage",
@@ -133,10 +151,11 @@ export default BasicInfoScreen;
 const styles = StyleSheet.create({
   root: {
     flex: 1,
+    backgroundColor: colors.white,
   },
   innerContainer: {
     flex: 1,
     paddingHorizontal: normalize(16),
-    paddingTop: 24,
+    paddingTop: normalize(24),
   },
 });

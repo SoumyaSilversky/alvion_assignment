@@ -8,5 +8,9 @@ const combinedReducer = combineReducers({
 
 const store = configureStore({
   reducer: combinedReducer,
+  middleware: (getDefaultMiddleware) =>
+    getDefaultMiddleware({
+      serializableCheck: false,
+    }),
 });
 export default store;
